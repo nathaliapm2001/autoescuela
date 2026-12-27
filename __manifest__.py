@@ -23,15 +23,23 @@
     'depends': ['base'],
 
     # always loaded
-    'data': [
-        'security/autoescuela_security.xml',
-        'security/ir.model.access.csv',
-        'data/autoescuela_sequence.xml',
-    ],
-    
-    #configuracion del modulo 
-    'installable': True,
-    'application': True,
-    'auto_install': False,
+ 'data': [
+    'security/autoescuela_security.xml',
+    'security/ir.model.access.csv',
+    'data/autoescuela_sequence.xml',
+
+    # Vistas
+    'views/autoescuela_autoescuela_view.xml',
+    'views/autoescuela_profesor_view.xml',
+    'views/autoescuela_alumno_view.xml',
+    'views/autoescuela_examen_view.xml',
+
+    # Menus
+    'views/autoescuela_menus.xml',
+],
+ 
+ 'installable':True,
+ 'application':True,
+ 'auto_install':False,
 }
 

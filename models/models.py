@@ -25,7 +25,7 @@ class  Autoescuela(models.Model):
         string='Profesores'
     )
     
-    alumno_ids = fields.One2Many(
+    alumno_ids = fields.One2many(
         'autoescuela.alumno',
         'autoescuela_id',
         string='Alumnos'
@@ -55,7 +55,7 @@ class  Profesor(models.Model):
     
     incorporacion = fields.Date(string='Fecha de incorporacion')
     
-    antiguedad = fields.Intenger(string='Antiguedad',
+    antiguedad = fields.Integer(string='Antiguedad',
                                  compute='_calcular_antiguedad')
     
     autoescuela_id = fields.Many2one(
@@ -187,3 +187,12 @@ class  Examen(models.Model):
                 )
                 
         return super().create(vals_list)
+    
+    @api.depends('name', 'carnet')
+    def _compute_display_name(self):
+        
+        for examen in self:
+            
+            examen.display_name=(
+                f'Codigo Examen: {examen.name} - Carnet: {examen.carnet or ""}'
+            )
