@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <!-- Vista de tipo formulario -->
+    <record id="view_profesor_form" model="ir.ui.view">
+        <field name="name">profesor.form</field>
+        <field name="model">autoescuela.profesor</field>
+
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="dni"/>
+                        <field name="coche"/>
+                        <field name="matricula"/>
+                        <field name="autoescuela_id"/>
+                        <field name="incorporacion"/>
+                        <field name="antiguedad" readonly="1"/>
+                    </group>
+
+                    <group>
+                        <field name="alumno_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de tipo lista -->
+    <record id="view_profesor_tree" model="ir.ui.view">
+        <field name="name">profesor.tree</field>
+        <field name="model">autoescuela.profesor</field>
+
+        <field name="arch" type="xml">
+            <tree>
+               <field name="name"/>
+    <field name="dni"/>
+    <field name="coche"/>
+    <field name="matricula"/>
+    <field name="autoescuela_id"/>
+    <field name="incorporacion"/>
+    <field name="antiguedad"/>
+    <field name="alumno_ids" widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Accion para abrir las vistas -->
+    <record id="action_profesor" model="ir.actions.act_window">
+        <field name="name">Profesores</field>
+        <field name="res_model">autoescuela.profesor</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>
