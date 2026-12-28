@@ -22,7 +22,7 @@
                     </group>
 
                     <group>
-                        <field name="autoescuela_ids"/>
+                       <field name="autoescuela_ids" widget="many2many_tags"/>
                     </group>
                 </sheet>
             </form>
@@ -36,14 +36,15 @@
 
         <field name="arch" type="xml">
             <tree>
-                <field name="name"/>
-                <field name="fecha"/>
-                <field name="alumno_id"/>
-                <field name="moneda_id"/>
-                <field name="precio"/>
-                <field name="clases"/>
-                <field name="carnet"/>
-                <field name="aprobado"/>
+               <field name="name"/>
+    <field name="fecha"/>
+    <field name="alumno_id"/>
+    <field name="moneda_id"/>
+    <field name="precio"/>
+    <field name="clases"/>
+    <field name="carnet"/>
+    <field name="aprobado"/>
+    <field name="autoescuela_ids" widget="many2many_tags"/>
             </tree>
         </field>
     </record>

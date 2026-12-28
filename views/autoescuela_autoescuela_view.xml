@@ -19,9 +19,9 @@
                     </group>
 
                     <group>
-                        <field name="profesor_ids"/>
-                        <field name="alumno_ids"/>
-                        <field name="examen_ids"/>
+                    <field name="profesor_ids" widget="many2many_tags"/>
+<field name="alumno_ids" widget="many2many_tags"/>
+<field name="examen_ids" widget="many2many_tags"/>
                     </group>
                 </sheet>
             </form>
@@ -36,10 +36,13 @@
         <field name="arch" type="xml">
             <tree>
                 <field name="name"/>
-                <field name="domicilio"/>
-                <field name="localidad"/>
-                <field name="provincia"/>
-                <field name="contacto"/>
+    <field name="domicilio"/>
+    <field name="localidad"/>
+    <field name="provincia"/>
+    <field name="contacto"/>
+    <field name="profesor_ids" widget="many2many_tags"/>
+    <field name="alumno_ids" widget="many2many_tags"/>
+    <field name="examen_ids" widget="many2many_tags"/>
             </tree>
         </field>
     </record>
