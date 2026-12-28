@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <!-- Accion del informe -->
+    <record id="action_report_alumno" model="ir.actions.report">
+        <field name="name">Informe de alumno</field>
+        <field name="model">autoescuela.alumno</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">autoescuela.report_alumno</field>
+        <field name="binding_model_id" ref="model_autoescuela_alumno"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Plantilla del informe -->
+    <template id="report_alumno">
+
+        <t t-call="web.html_container">
+
+            <t t-foreach="docs" t-as="o">
+
+                <t t-call="web.external_layout">
+
+                    <div class="page">
+
+                        <h2 t-field="o.name"/>
+
+                        <p>DNI: <span t-field="o.dni"/></p>
+                        <p>Domicilio: <span t-field="o.domicilio"/></p>
+                        <p>Matricula: <span t-field="o.matricula"/></p>
+                        <p>Autoescuela: <span t-field="o.autoescuela_id"/></p>
+                        <p>Profesor: <span t-field="o.profesor_id"/></p>
+
+                        <hr/>
+
+                        <h4>Examenes</h4>
+
+                        <table class="table table-sm">
+
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Fecha</th>
+                                    <th>Precio</th>
+                                    <th>Moneda</th>
+                                    <th>Clases</th>
+                                    <th>Carnet</th>
+                                    <th>Aprobado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr t-foreach="o.examen_ids" t-as="examen">
+
+                                    <td><span t-field="examen.name"/></td>
+                                    <td><span t-field="examen.fecha"/></td>
+                                    <td><span t-field="examen.precio"/></td>
+                                    <td><span t-field="examen.moneda_id"/></td>
+                                    <td><span t-field="examen.clases"/></td>
+                                    <td><span t-field="examen.carnet"/></td>
+
+                                    <td>
+                                        <span t-if="examen.aprobado">Si</span>
+                                        <span t-else="">No</span>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </t>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>

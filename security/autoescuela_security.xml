@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+<record id="categoria_autoescuela" model="ir.module.category">
+    <field name="name">Autoescuela</field>
+</record>
+
+<record id="grupo_gestor" model="res.groups">
+    <field name="name">Gestor</field>
+    <field name="category_id" ref="categoria_autoescuela"/>
+</record>
+
+<record id="grupo_director" model="res.groups">
+    <field name="name">Director</field>
+    <field name="category_id" ref="categoria_autoescuela"/>
+    <field name="implied_ids" eval="[(4, ref('grupo_gestor'))]"/>
+</record>
+
+</odoo>
