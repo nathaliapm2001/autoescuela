@@ -36,6 +36,12 @@
 
     # Menus
     'views/autoescuela_menus.xml',
+    
+    #informes
+    'reports/autoescuela_alumno_report.xml',
+    'reports/autoescuela_autoescuela_report.xml',
+    'reports/autoescuela_examen_report.xml',
+    'reports/autoescuela_profesor_report.xml',
 ],
  
  'installable':True,
